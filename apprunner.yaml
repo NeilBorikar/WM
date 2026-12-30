@@ -1,0 +1,27 @@
+version: 1.0
+runtime: nodejs20
+build:
+  commands:
+    build:
+      - cd BizFolio-Expense-Backend && npm ci --omit=dev
+run:
+  runtime-version: 20
+  command: cd BizFolio-Expense-Backend && npm start
+  network:
+    port: 5001
+    env: PORT
+  env:
+    - name: NODE_ENV
+      value: production
+    - name: PORT
+      value: "5001"
+    - name: EXPENSE_JWT_ISSUER
+      value: bizfolio-expense-api
+    - name: EXPENSE_JWT_AUDIENCE
+      value: bizfolio-expense-client
+    - name: BUSINESS_TZ_OFFSET_MINUTES
+      value: "330"
+    - name: DEFAULT_CURRENCY
+      value: INR
+    - name: BIZFOLIO_API_BASE_URL
+      value: https://art-finance-management-v2ra.onrender.com/api

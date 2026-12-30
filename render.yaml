@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: bizfolio-expense-api
+    runtime: node
+    plan: free
+    rootDir: BizFolio-Expense-Backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EXPENSE_MONGO_URI
+        sync: false
+      - key: BIZFOLIO_MONGO_URI
+        sync: false
+      - key: EXPENSE_JWT_SECRET
+        generateValue: true
+      - key: EXPENSE_JWT_EXPIRES_IN
+        value: 7d
+      - key: EXPENSE_JWT_ISSUER
+        value: bizfolio-expense-api
+      - key: EXPENSE_JWT_AUDIENCE
+        value: bizfolio-expense-client
+      - key: BIZFOLIO_API_BASE_URL
+        value: https://art-finance-management-v2ra.onrender.com/api
+      - key: CORS_ORIGINS
+        sync: false
+      - key: BUSINESS_TZ_OFFSET_MINUTES
+        value: "330"
+      - key: DEFAULT_CURRENCY
+        value: INR

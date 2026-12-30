@@ -1,0 +1,22 @@
+# AWS Amplify Hosting build spec (ready for when you add the web frontend under frontend/).
+# Note: AWS Amplify Hosting serves static frontends & SSR web apps — it does NOT run
+# persistent Node.js Express API servers. For the Express backend on AWS, deploy
+# BizFolio-Expense-Backend using AWS App Runner (see apprunner.yaml) or Dockerfile.
+version: 1
+applications:
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - npm ci
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
