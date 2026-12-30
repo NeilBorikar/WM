@@ -4,7 +4,7 @@
 # BizFolio-Expense-Backend using AWS App Runner (see apprunner.yaml) or Dockerfile.
 version: 1
 applications:
-  - appRoot: frontend
+  - appRoot: BizFolio-Expense-Frontend
     frontend:
       phases:
         preBuild:

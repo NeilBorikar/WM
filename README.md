@@ -7,9 +7,11 @@ Single repository housing the **BizFolio Expense Management** backend and (upcom
 ```text
 Expense_sculptor/
 ├── BizFolio-Expense-Backend/    # Node.js (ESM) + Express + Dual-MongoDB API
-├── render.yaml                  # Render Blueprint (backend deploy)
-├── apprunner.yaml               # AWS App Runner config (backup backend deploy on AWS)
-├── amplify.yml                  # AWS Amplify Hosting config (for future frontend/)
+│   ├── apprunner.yaml           # AWS App Runner config (Source dir: BizFolio-Expense-Backend)
+│   └── Dockerfile               # Docker container build for AWS / self-hosting
+├── BizFolio-Expense-Frontend/   # (Upcoming) frontend app
+├── render.yaml                  # Render Blueprint (must stay at repo root; uses rootDir)
+├── amplify.yml                  # AWS Amplify Hosting config (appRoot: BizFolio-Expense-Frontend)
 └── .gitignore                   # Root monorepo ignore rules (protects .env & node_modules)
 ```
 

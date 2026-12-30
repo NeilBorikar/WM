@@ -3,10 +3,10 @@ runtime: nodejs20
 build:
   commands:
     build:
-      - cd BizFolio-Expense-Backend && npm ci --omit=dev
+      - npm ci --omit=dev
 run:
   runtime-version: 20
-  command: cd BizFolio-Expense-Backend && npm start
+  command: npm start
   network:
     port: 5001
     env: PORT
