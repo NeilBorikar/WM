@@ -1,4 +1,16 @@
+import { createRequire } from "node:module";
 import pino from "pino";
+
+const require = createRequire(import.meta.url);
+
+function isPinoPrettyAvailable() {
+  try {
+    require.resolve("pino-pretty");
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Creates a structured JSON logger with automatic redaction of credentials,
@@ -23,7 +35,7 @@ export function createLogger({ level = "info", pretty = false } = {}) {
     },
   };
 
-  if (pretty) {
+  if (pretty && isPinoPrettyAvailable()) {
     options.transport = {
       target: "pino-pretty",
       options: {
